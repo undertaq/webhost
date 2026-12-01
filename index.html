@@ -2,75 +2,31 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#244c40">
-  <meta name="description" content="可離線使用的本機筆記本">
-  <title>隨身筆記</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <meta name="description" content="undertaq 網站入口">
+  <title>undertaq 網站</title>
+  <style>
+    :root{color-scheme:light;--ink:#202d26;--muted:#526057;--paper:#f7f5ef;--card:#fffdf8;--line:#d9ded7;--green:#245343;--mint:#dcebe1;font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink)}header{padding:clamp(3.8rem,10vw,7.5rem) max(1.25rem,calc((100vw - 58rem)/2));background:#244c40;color:#f9f6ed}header p{margin:0 0 1.2rem;color:#d2e3d7;font-size:.9rem}h1{margin:0;font-size:clamp(2.3rem,7vw,4rem);letter-spacing:-.045em}main{width:min(58rem,calc(100% - 2.5rem));margin:3rem auto}main h2{margin:0 0 1rem;font-size:1.05rem;color:var(--muted)}.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.site{display:flex;min-height:10rem;flex-direction:column;justify-content:space-between;padding:1.35rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);color:inherit;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}.site:hover{transform:translateY(-2px);border-color:#91ae9b;box-shadow:0 8px 24px #1e33220c}.site h3{margin:0;font-size:1.2rem}.site p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.7}.open{margin-top:1.1rem;color:var(--green);font-size:.9rem;font-weight:700}.site:focus-visible{outline:3px solid #438165;outline-offset:4px}footer{width:min(58rem,calc(100% - 2.5rem));margin:3rem auto 0;padding:1.2rem 0 2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <div class="brand">
-        <img src="./icons/icon-192.png" alt="" width="48" height="48">
-        <h1>隨身筆記</h1>
-      </div>
-      <button id="open-settings" class="button settings-button" type="button" disabled>設定</button>
-    </div>
+  <header>
+    <p>undertaq · 網站入口</p>
+    <h1>探索我的網站</h1>
   </header>
-  <main class="workspace">
-    <aside class="library" aria-labelledby="library-title">
-      <div class="library-heading">
-        <h2 id="library-title">我的筆記</h2>
-        <button id="new-note" class="button secondary" type="button" disabled><span aria-hidden="true">＋</span> 新筆記</button>
-      </div>
-      <p id="empty-list" class="empty">尚無筆記。儲存後會出現在這裡。</p>
-      <ul id="notes" class="notes"></ul>
-    </aside>
-    <section class="editor" aria-label="筆記編輯區">
-      <form id="note-form">
-        <div class="editor-toolbar">
-          <p id="note-status" class="note-status" role="status">讀取裝置上的筆記…</p>
-          <button id="save-note" class="button primary" type="submit" disabled>儲存筆記</button>
+  <main>
+    <h2>網站</h2>
+    <nav class="sites" aria-label="網站清單">
+      <a class="site" href="./pocket-notes/">
+        <div>
+          <h3>隨身筆記</h3>
+          <p>可離線使用的本機筆記本，資料保存在目前裝置。</p>
         </div>
-        <div class="paper">
-          <label class="visually-hidden" for="title">標題</label>
-          <input id="title" class="note-title" type="text" maxlength="160" placeholder="筆記標題" disabled>
-          <label class="visually-hidden" for="body">內容</label>
-          <textarea id="body" class="note-body" placeholder="在這裡寫下想記住的事…" disabled></textarea>
-        </div>
-      </form>
-    </section>
+        <span class="open">開啟網站</span>
+      </a>
+    </nav>
   </main>
-  <footer class="footer" aria-label="應用程式狀態">
-    <span><span class="storage-dot" aria-hidden="true"></span> 僅儲存於此裝置</span>
-    <span id="offline-status" role="status">準備離線使用…</span>
-  </footer>
-  <dialog id="settings" aria-labelledby="settings-title">
-    <form id="settings-form">
-      <div class="dialog-heading">
-        <h2 id="settings-title">設定</h2>
-        <button id="close-settings" class="button secondary" type="button">關閉</button>
-      </div>
-      <label for="theme">外觀</label>
-      <select id="theme">
-        <option value="light">淺色</option>
-        <option value="dark">深色</option>
-        <option value="system">跟隨系統</option>
-      </select>
-      <label for="text-size">筆記文字大小</label>
-      <select id="text-size">
-        <option value="normal">標準</option>
-        <option value="large">大字</option>
-      </select>
-      <p id="settings-status" class="note-status" role="status"></p>
-      <button id="save-settings" class="button primary" type="submit">儲存設定</button>
-    </form>
-  </dialog>
-  <noscript>請啟用 JavaScript 才能使用筆記與本機儲存。</noscript>
+  <footer>各網站位於獨立子目錄，可個別新增或更新。</footer>
 </body>
 </html>
