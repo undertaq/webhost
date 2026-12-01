@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "隨身筆記",
+  "short_name": "隨身筆記",
+  "description": "可離線使用的本機筆記本",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eeeae0",
+  "theme_color": "#244c40",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
