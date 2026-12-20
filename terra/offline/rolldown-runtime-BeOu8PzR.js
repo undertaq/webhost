@@ -1,0 +1,4 @@
+terraDefine("rolldown-runtime-BeOu8PzR.js", function(module,exports,require){
+"use strict";
+var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(var i in t)e(r,i,{get:t[i],enumerable:!0});return n&1||e(r,Symbol.toStringTag,{value:`Module`}),n&2?r:Object.preventExtensions(r)};Object.defineProperty(exports,"t",{enumerable:!0,get:function(){return t}});
+});
